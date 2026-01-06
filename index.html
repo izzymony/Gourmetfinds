@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- ================= META ================= -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ================= TITLE ================= -->
+    <title>GourmetFinds | Discover Delicious Recipes</title>
+
+    <!-- ================= FONTS ================= -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ================= ICONS ================= -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- ================= TAILWIND ================= -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#FF6B6B',
+              'primary-hover': '#FF5252',
+              secondary: '#4ECDC4',
+              background: '#F7F9FC',
+            },
+            fontFamily: {
+              sans: ['Outfit', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+            },
+          },
+        },
+      }
+    </script>
+  </head>
+
+  <body class="bg-background text-gray-800 font-sans antialiased">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- ================= HEADER ================= -->
+      <header class="flex items-center justify-between py-6">
+        <div class="flex items-center gap-2 font-serif text-2xl font-bold text-gray-900">
+          <i data-lucide="chef-hat" class="w-8 h-8 text-primary"></i>
+          <span>GourmetFinds</span>
+        </div>
+
+        <nav class="flex gap-2">
+          <button class="p-2 rounded-full hover:bg-gray-100 transition-colors duration-200">
+            <i data-lucide="heart" class="w-6 h-6 text-gray-600"></i>
+          </button>
+          <button class="p-2 rounded-full hover:bg-gray-100 transition-colors duration-200">
+            <i data-lucide="user" class="w-6 h-6 text-gray-600"></i>
+          </button>
+        </nav>
+      </header>
+
+      <!-- ================= HERO ================= -->
+      <section
+        class="mb-12 rounded-3xl border border-gray-100 bg-gradient-to-br from-red-50 to-white p-8 text-center shadow-sm md:p-16"
+      >
+        <div class="mx-auto max-w-3xl">
+          <h1
+            class="mb-4 font-serif text-4xl font-bold leading-tight text-gray-900 md:text-5xl"
+          >
+            What are you craving today?
+          </h1>
+
+          <p class="mb-8 text-lg text-gray-500">
+            Discover thousands of recipes from around the world.
+          </p>
+
+          <div
+            class="mx-auto flex max-w-xl items-center rounded-full border border-gray-100 bg-white p-2 shadow-lg transition-all duration-300 focus-within:-translate-y-1 focus-within:ring-2 focus-within:ring-primary/20"
+          >
+            <i data-lucide="search" class="ml-4 h-5 w-5 text-gray-400"></i>
+
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search recipes (e.g., Pasta, Vegan, Chicken)..."
+              class="flex-1 px-4 py-2 text-gray-700 placeholder-gray-400 outline-none"
+            />
+
+            <button
+              id="searchBtn"
+              class="rounded-full bg-primary px-8 py-3 font-semibold text-white shadow-md transition-colors duration-300 hover:bg-primary-hover"
+            >
+              Search
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FILTERS ================= -->
+      <section class="mb-12">
+        <h3
+          class="mb-4 text-sm font-semibold uppercase tracking-wider text-gray-500"
+        >
+          Categories
+        </h3>
+
+        <div class="flex flex-wrap gap-3" id="categoryFilters">
+        
+        </div>
+      </section>
+
+      <!-- ================= MAIN ================= -->
+      <main class="mb-20">
+        <div class="mb-8 flex items-end justify-between">
+          <h2 class="font-serif text-3xl font-bold text-gray-900">
+            Popular Recipes
+          </h2>
+          <span class="text-sm font-medium text-gray-500">
+            12 results found
+          </span>
+        </div>
+
+        <div
+          id="recipeGrid"
+          class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        >
+          <!-- Recipe cards injected by JS -->
+        </div>
+      </main>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="mt-12 border-t border-gray-200 py-12 text-center text-sm text-gray-500">
+      <p>&copy; 2025 GourmetFinds. Crafted with taste.</p>
+    </footer>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="app.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+
+    <div class="inset-0 bg-black/50 fixed z-10  flex hidden items-center justify-center p-4" id="modal">
+      <div class="w-full max-w-md bg-white rounded-3xl p-6 max-h-[90vh] overflow-y-auto shadow-lg transition-all duration-300" id="modalContent">
+
+      </div>        
+    </div>
+  </body>
+</html>
